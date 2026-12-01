@@ -22,7 +22,7 @@ if (remote) {
 const temporary = mkdtempSync(path.join(tmpdir(), 'uniciencia-pages-'));
 try {
   const options = { env: { ...process.env, GIT_INDEX_FILE: path.join(temporary, 'index') } };
-  git(['read-tree', '--empty'], options);
+  git(['read-tree', parent ?? '--empty'], options);
   for (const [name, content] of files) {
     const blob = git(['hash-object', '-w', '--stdin'], { ...options, input: content });
     git(['update-index', '--add', '--cacheinfo', '100644', blob, name], options);
